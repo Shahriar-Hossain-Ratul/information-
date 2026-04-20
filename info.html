@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Calendar</title>
+<style>
+  body { font-family: Arial; }
+  .month { display:inline-block; margin:8px; border:1px solid #333; padding:5px; }
+  table { border-collapse: collapse; }
+  th, td { border:1px solid #999; padding:4px; width:30px; text-align:center; }
+  th { background:#eee; }
+  .holiday { background: #ffb3b3; } /* highlight */
+</style>
+</head>
+<body>
+
+<input type="number" id="year" value="2025">
+<button onclick="gen()">Generate</button>
+<div id="cal"></div>
+
+<script>
+function gen() {
+  const y = +document.getElementById("year").value;
+  const cal = document.getElementById("cal");
+  cal.innerHTML = "";
+
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const holidays = {
+    "1-1": "New Year",
+    "2-21": "Language Day (BD)",
+    "3-26": "Independence Day",
+    "12-16": "Victory Day"
+  };
+
+  for (let m = 0; m < 12; m++) {
+    let div = `<div class="month"><h4>${months[m]} ${y}</h4><table><tr>
+      <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr><tr>`;
+
+    let first = new Date(y, m, 1).getDay();
+    let days = new Date(y, m+1, 0).getDate();
+
+    div += "<td></td>".repeat(first);
+
+    for (let d = 1; d <= days; d++) {
+      let key = (m+1) + "-" + d;
+      let cls = holidays[key] ? "holiday" : "";
+
+      div += `<td class="${cls}" title="${holidays[key]||""}">${d}</td>`;
+      if ((d + first) % 7 === 0) div += "</tr><tr>";
+    }
+
+    div += "</tr></table></div>";
+    cal.innerHTML += div;
+  }
+}
+gen();
+</script>
+
+</body>
+</html>
